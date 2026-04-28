@@ -10,17 +10,19 @@ from models.schemas import ArrayFrame
 # Problem 1 – Maximum Subarray (#53)
 # ─────────────────────────────────────────────
 MAX_SUBARRAY_PSEUDOCODE = [
-    "function maxSubarray(nums):",
-    "    currSum = nums[0],  maxSum = nums[0]",
-    "    start = end = tempStart = 0",
+    "def maxSubarray(nums: list[int]) -> int:",
+    "    curr_sum = max_sum = nums[0]",
+    "    start = end = temp_start = 0",
     "    for i in range(1, len(nums)):",
-    "        if nums[i] > currSum + nums[i]:",
-    "            currSum = nums[i];  tempStart = i",
+    "        if nums[i] > curr_sum + nums[i]:",
+    "            curr_sum = nums[i]",
+    "            temp_start = i",
     "        else:",
-    "            currSum += nums[i]",
-    "        if currSum > maxSum:",
-    "            maxSum = currSum;  start = tempStart;  end = i",
-    "    return maxSum",
+    "            curr_sum += nums[i]",
+    "        if curr_sum > max_sum:",
+    "            max_sum = curr_sum",
+    "            start, end = temp_start, i",
+    "    return max_sum",
 ]
 
 
@@ -101,13 +103,14 @@ def max_subarray_steps(array: list[int]) -> list[ArrayFrame]:
 # Problem 2 – Maximum Product Subarray (#152)
 # ─────────────────────────────────────────────
 MAX_PRODUCT_PSEUDOCODE = [
-    "function maxProduct(nums):",
-    "    maxProd = minProd = result = nums[0]",
+    "def maxProduct(nums: list[int]) -> int:",
+    "    max_prod = min_prod = result = nums[0]",
     "    for i in range(1, len(nums)):",
-    "        if nums[i] < 0:  swap(maxProd, minProd)",
-    "        maxProd = max(nums[i], maxProd * nums[i])",
-    "        minProd = min(nums[i], minProd * nums[i])",
-    "        result = max(result, maxProd)",
+    "        if nums[i] < 0:",
+    "            max_prod, min_prod = min_prod, max_prod",
+    "        max_prod = max(nums[i], max_prod * nums[i])",
+    "        min_prod = min(nums[i], min_prod * nums[i])",
+    "        result = max(result, max_prod)",
     "    return result",
 ]
 

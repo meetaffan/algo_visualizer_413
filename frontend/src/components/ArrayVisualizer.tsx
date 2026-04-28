@@ -90,10 +90,10 @@ export default function ArrayVisualizer({ frame, maxValue }: Props) {
               />
 
               {/* value label */}
-              <span className="text-xs text-gray-400 mt-0.5">{val}</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{val}</span>
 
               {/* index label */}
-              <span className="text-[10px] text-gray-600">{idx}</span>
+              <span className="text-[10px] text-gray-400 dark:text-gray-600">{idx}</span>
             </div>
           )
         })}

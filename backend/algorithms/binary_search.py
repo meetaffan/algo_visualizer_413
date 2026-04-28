@@ -10,13 +10,16 @@ from models.schemas import ArrayFrame
 # Problem 1 – Classic Binary Search (#704)
 # ─────────────────────────────────────────────
 BINARY_SEARCH_PSEUDOCODE = [
-    "function binarySearch(nums, target):",
-    "    left = 0,  right = len(nums) - 1",
+    "def binarySearch(nums: list[int], target: int) -> int:",
+    "    left, right = 0, len(nums) - 1",
     "    while left <= right:",
     "        mid = (left + right) // 2",
-    "        if nums[mid] == target:  return mid",
-    "        elif nums[mid] < target: left = mid + 1",
-    "        else:                    right = mid - 1",
+    "        if nums[mid] == target:",
+    "            return mid",
+    "        elif nums[mid] < target:",
+    "            left = mid + 1",
+    "        else:",
+    "            right = mid - 1",
     "    return -1",
 ]
 
@@ -90,12 +93,14 @@ def binary_search_steps(array: list[int], target: int) -> list[ArrayFrame]:
 # Problem 2 – Find Minimum in Rotated Sorted Array (#153)
 # ─────────────────────────────────────────────
 FIND_MIN_ROTATED_PSEUDOCODE = [
-    "function findMin(nums):",
-    "    left = 0,  right = len(nums) - 1",
+    "def findMin(nums: list[int]) -> int:",
+    "    left, right = 0, len(nums) - 1",
     "    while left < right:",
     "        mid = (left + right) // 2",
-    "        if nums[mid] > nums[right]:  left = mid + 1   # min is in right half",
-    "        else:                        right = mid      # min is in left half (incl mid)",
+    "        if nums[mid] > nums[right]:",
+    "            left = mid + 1  # min is in right half",
+    "        else:",
+    "            right = mid  # min is in left half",
     "    return nums[left]",
 ]
 

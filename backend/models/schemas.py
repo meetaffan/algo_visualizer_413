@@ -12,12 +12,15 @@ class ArrayFrame(BaseModel):
     explanation: str                  # human-readable description of this step
     code_line: Optional[int] = None   # pseudocode line to highlight
     extra: Optional[Dict[str, Any]] = None  # arbitrary extra info (prefix sums, etc.)
+    string_array: Optional[List[str]] = None  # character array for string problems
 
 
 class AlgorithmRequest(BaseModel):
-    array: List[int]
+    array: List[int] = []
     target: Optional[int] = None   # for search / two-sum algorithms
     k: Optional[int] = None        # for sliding-window fixed-size algorithms
+    string_input: Optional[str] = None   # for string-based problems
+    string_input2: Optional[str] = None  # second string input (e.g. anagram check, min window)
 
 
 class AlgorithmResponse(BaseModel):
@@ -27,3 +30,4 @@ class AlgorithmResponse(BaseModel):
     pseudocode: List[str]
     total_steps: int
     frames: List[ArrayFrame]
+    category: str = "array"   # "array" or "string"

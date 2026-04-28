@@ -10,13 +10,16 @@ from models.schemas import ArrayFrame
 # Problem 1 – Two Sum II  (LeetCode #167)
 # ─────────────────────────────────────────────
 TWO_SUM_PSEUDOCODE = [
-    "function twoSum(nums, target):",
-    "    left = 0,  right = len(nums) - 1",
+    "def twoSum(nums: list[int], target: int) -> list[int]:",
+    "    left, right = 0, len(nums) - 1",
     "    while left < right:",
     "        s = nums[left] + nums[right]",
-    "        if s == target:  return [left, right]",
-    "        elif s < target: left += 1",
-    "        else:            right -= 1",
+    "        if s == target:",
+    "            return [left, right]",
+    "        elif s < target:",
+    "            left += 1",
+    "        else:",
+    "            right -= 1",
     "    return []",
 ]
 
@@ -93,16 +96,18 @@ def two_sum_steps(array: list[int], target: int) -> list[ArrayFrame]:
 # Problem 2 – Container With Most Water (#11)
 # ─────────────────────────────────────────────
 CONTAINER_PSEUDOCODE = [
-    "function maxArea(height):",
-    "    left = 0,  right = len(height) - 1",
-    "    maxWater = 0",
+    "def maxArea(height: list[int]) -> int:",
+    "    left, right = 0, len(height) - 1",
+    "    max_water = 0",
     "    while left < right:",
     "        h = min(height[left], height[right])",
     "        water = h * (right - left)",
-    "        maxWater = max(maxWater, water)",
-    "        if height[left] <= height[right]: left += 1",
-    "        else:                             right -= 1",
-    "    return maxWater",
+    "        max_water = max(max_water, water)",
+    "        if height[left] <= height[right]:",
+    "            left += 1",
+    "        else:",
+    "            right -= 1",
+    "    return max_water",
 ]
 
 

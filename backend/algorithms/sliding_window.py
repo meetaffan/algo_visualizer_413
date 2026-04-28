@@ -10,13 +10,13 @@ from models.schemas import ArrayFrame
 # Problem 1 – Max Sum Subarray of Size K
 # ─────────────────────────────────────────────
 MAX_SUM_K_PSEUDOCODE = [
-    "function maxSumSubarray(nums, k):",
-    "    windowSum = sum(nums[0:k])",
-    "    maxSum = windowSum",
+    "def maxSumSubarray(nums: list[int], k: int) -> int:",
+    "    window_sum = sum(nums[0:k])",
+    "    max_sum = window_sum",
     "    for i in range(k, len(nums)):",
-    "        windowSum += nums[i] - nums[i - k]",
-    "        maxSum = max(maxSum, windowSum)",
-    "    return maxSum",
+    "        window_sum += nums[i] - nums[i - k]",
+    "        max_sum = max(max_sum, window_sum)",
+    "    return max_sum",
 ]
 
 
@@ -77,15 +77,16 @@ def max_sum_k_steps(array: list[int], k: int) -> list[ArrayFrame]:
 # (integer array version of LeetCode #3)
 # ─────────────────────────────────────────────
 LONGEST_UNIQUE_PSEUDOCODE = [
-    "function longestUniqueSubarray(nums):",
-    "    left = 0,  maxLen = 0",
-    "    seen = {}",
+    "def longestUniqueSubarray(nums: list[int]) -> int:",
+    "    left, max_len = 0, 0",
+    "    seen: set[int] = set()",
     "    for right in range(len(nums)):",
     "        while nums[right] in seen:",
-    "            seen.remove(nums[left]);  left += 1",
+    "            seen.remove(nums[left])",
+    "            left += 1",
     "        seen.add(nums[right])",
-    "        maxLen = max(maxLen, right - left + 1)",
-    "    return maxLen",
+    "        max_len = max(max_len, right - left + 1)",
+    "    return max_len",
 ]
 
 

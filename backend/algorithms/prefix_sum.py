@@ -10,13 +10,14 @@ from models.schemas import ArrayFrame
 # Problem 1 – Range Sum Query (#303)
 # ─────────────────────────────────────────────
 RANGE_SUM_PSEUDOCODE = [
-    "function buildPrefix(nums):",
-    "    prefix[0] = 0",
+    "def buildPrefix(nums: list[int]) -> list[int]:",
+    "    prefix = [0] * (len(nums) + 1)",
     "    for i in range(len(nums)):",
-    "        prefix[i+1] = prefix[i] + nums[i]",
+    "        prefix[i + 1] = prefix[i] + nums[i]",
+    "    return prefix",
     "",
-    "function rangeSum(l, r):",
-    "    return prefix[r+1] - prefix[l]",
+    "def rangeSum(prefix: list[int], l: int, r: int) -> int:",
+    "    return prefix[r + 1] - prefix[l]",
 ]
 
 
@@ -74,14 +75,14 @@ def range_sum_steps(array: list[int], left_q: int = 1, right_q: int = -1) -> lis
 # Problem 2 – Subarray Sum Equals K (#560)
 # ─────────────────────────────────────────────
 SUBARRAY_SUM_K_PSEUDOCODE = [
-    "function subarraySum(nums, k):",
-    "    count = 0,  currSum = 0",
+    "def subarraySum(nums: list[int], k: int) -> int:",
+    "    count, curr_sum = 0, 0",
     "    hashmap = {0: 1}",
-    "    for i, num in enumerate(nums):",
-    "        currSum += num",
-    "        if (currSum - k) in hashmap:",
-    "            count += hashmap[currSum - k]",
-    "        hashmap[currSum] = hashmap.get(currSum, 0) + 1",
+    "    for num in nums:",
+    "        curr_sum += num",
+    "        if (curr_sum - k) in hashmap:",
+    "            count += hashmap[curr_sum - k]",
+    "        hashmap[curr_sum] = hashmap.get(curr_sum, 0) + 1",
     "    return count",
 ]
 

@@ -9,11 +9,12 @@ from models.schemas import ArrayFrame
 # Bubble Sort
 # ─────────────────────────────────────────────
 BUBBLE_SORT_PSEUDOCODE = [
-    "function bubbleSort(nums):",
-    "    for i in range(len(nums)):",
-    "        for j in range(len(nums) - i - 1):",
-    "            if nums[j] > nums[j+1]:",
-    "                swap(nums[j], nums[j+1])",
+    "def bubbleSort(nums: list[int]) -> list[int]:",
+    "    n = len(nums)",
+    "    for i in range(n):",
+    "        for j in range(n - i - 1):",
+    "            if nums[j] > nums[j + 1]:",
+    "                nums[j], nums[j + 1] = nums[j + 1], nums[j]",
     "    return nums",
 ]
 
@@ -67,19 +68,23 @@ def bubble_sort_steps(array: list[int]) -> list[ArrayFrame]:
 # Merge Sort
 # ─────────────────────────────────────────────
 MERGE_SORT_PSEUDOCODE = [
-    "function mergeSort(nums, l, r):",
-    "    if l >= r: return",
+    "def mergeSort(nums: list[int], l: int, r: int):",
+    "    if l >= r:",
+    "        return",
     "    mid = (l + r) // 2",
     "    mergeSort(nums, l, mid)",
-    "    mergeSort(nums, mid+1, r)",
+    "    mergeSort(nums, mid + 1, r)",
     "    merge(nums, l, mid, r)",
     "",
-    "function merge(nums, l, mid, r):",
-    "    left = nums[l..mid],  right = nums[mid+1..r]",
-    "    i = j = 0;  k = l",
+    "def merge(nums: list[int], l: int, mid: int, r: int):",
+    "    left, right = nums[l:mid+1], nums[mid+1:r+1]",
+    "    i = j = 0; k = l",
     "    while i < len(left) and j < len(right):",
-    "        place smaller of left[i], right[j] at nums[k]",
-    "    copy remaining elements",
+    "        if left[i] <= right[j]:",
+    "            nums[k] = left[i]; i += 1",
+    "        else:",
+    "            nums[k] = right[j]; j += 1",
+    "        k += 1",
 ]
 
 
@@ -176,19 +181,20 @@ def merge_sort_steps(array: list[int]) -> list[ArrayFrame]:
 # Quick Sort
 # ─────────────────────────────────────────────
 QUICK_SORT_PSEUDOCODE = [
-    "function quickSort(nums, low, high):",
+    "def quickSort(nums: list[int], low: int, high: int):",
     "    if low < high:",
-    "        pivot = partition(nums, low, high)",
-    "        quickSort(nums, low, pivot - 1)",
-    "        quickSort(nums, pivot + 1, high)",
+    "        pi = partition(nums, low, high)",
+    "        quickSort(nums, low, pi - 1)",
+    "        quickSort(nums, pi + 1, high)",
     "",
-    "function partition(nums, low, high):",
+    "def partition(nums: list[int], low: int, high: int) -> int:",
     "    pivot = nums[high]",
     "    i = low - 1",
     "    for j in range(low, high):",
     "        if nums[j] <= pivot:",
-    "            i += 1;  swap(nums[i], nums[j])",
-    "    swap(nums[i+1], nums[high])",
+    "            i += 1",
+    "            nums[i], nums[j] = nums[j], nums[i]",
+    "    nums[i + 1], nums[high] = nums[high], nums[i + 1]",
     "    return i + 1",
 ]
 

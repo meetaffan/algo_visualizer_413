@@ -10,15 +10,17 @@ from models.schemas import ArrayFrame
 # Problem 1 – Sort Colors (#75) — 3-way partition
 # ─────────────────────────────────────────────
 SORT_COLORS_PSEUDOCODE = [
-    "function sortColors(nums):",
-    "    low = 0,  mid = 0,  high = len(nums) - 1",
+    "def sortColors(nums: list[int]) -> list[int]:",
+    "    low, mid, high = 0, 0, len(nums) - 1",
     "    while mid <= high:",
     "        if nums[mid] == 0:",
-    "            swap(nums[low], nums[mid]);  low++;  mid++",
+    "            nums[low], nums[mid] = nums[mid], nums[low]",
+    "            low += 1; mid += 1",
     "        elif nums[mid] == 1:",
-    "            mid++",
+    "            mid += 1",
     "        else:  # nums[mid] == 2",
-    "            swap(nums[mid], nums[high]);  high--",
+    "            nums[mid], nums[high] = nums[high], nums[mid]",
+    "            high -= 1",
     "    return nums",
 ]
 
@@ -94,14 +96,15 @@ def sort_colors_steps(array: list[int]) -> list[ArrayFrame]:
 # Problem 2 – Move Zeroes (#283)
 # ─────────────────────────────────────────────
 MOVE_ZEROES_PSEUDOCODE = [
-    "function moveZeroes(nums):",
-    "    insertPos = 0",
+    "def moveZeroes(nums: list[int]) -> None:",
+    "    insert_pos = 0",
     "    for i in range(len(nums)):",
     "        if nums[i] != 0:",
-    "            nums[insertPos] = nums[i]",
-    "            insertPos += 1",
-    "    while insertPos < len(nums):",
-    "        nums[insertPos] = 0;  insertPos += 1",
+    "            nums[insert_pos] = nums[i]",
+    "            insert_pos += 1",
+    "    while insert_pos < len(nums):",
+    "        nums[insert_pos] = 0",
+    "        insert_pos += 1",
 ]
 
 
