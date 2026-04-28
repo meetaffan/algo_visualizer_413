@@ -1,0 +1,5 @@
+[global]
+# Replace the index-url below with your Infosys Artifactory PyPI URL
+# Example format: https://artifactory.corp.infosys.com/artifactory/api/pypi/pypi/simple
+index-url = https://YOUR_INFOSYS_ARTIFACTORY_URL/simple
+trusted-host = YOUR_INFOSYS_ARTIFACTORY_HOST
